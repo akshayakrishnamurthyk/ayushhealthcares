@@ -1,0 +1,4043 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYUSH HEALTHCARE</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#e5f7fc;
+    color:#173d4d;
+}
+
+button,input,select,textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+header{
+    background:white;
+    padding:18px 5%;
+    border-bottom:1px solid #c7e5ed;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:50;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:800;
+    color:#000;
+    letter-spacing:.5px;
+}
+
+.nav{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.nav button{
+    border:0;
+    padding:10px 15px;
+    border-radius:9px;
+    background:#eaf8fc;
+    color:#075985;
+    font-weight:bold;
+}
+
+.lang{
+    border:1px solid #abd3df;
+    padding:9px;
+    border-radius:9px;
+    background:white;
+}
+
+.page{
+    min-height:calc(100vh - 75px);
+    padding:40px 5%;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.hero{
+    text-align:center;
+    padding:65px 10px;
+}
+
+.hero h1{
+    font-size:clamp(42px,7vw,78px);
+    color:#000;
+    margin:0 0 18px;
+}
+
+.hero p{
+    max-width:780px;
+    margin:auto;
+    color:#647983;
+    line-height:1.7;
+}
+
+.portal{
+    max-width:900px;
+    margin:45px auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.card,
+.form-card,
+.panel{
+    background:#fff;
+    border:1px solid #c7e5ed;
+    border-radius:20px;
+    padding:28px;
+    box-shadow:0 12px 35px rgba(20,90,110,.08);
+}
+
+.card .icon{
+    font-size:50px;
+}
+
+.card h2{
+    color:#123e50;
+}
+
+.card p{
+    color:#687d86;
+    line-height:1.6;
+    margin-bottom:22px;
+}
+
+.primary{
+    border:0;
+    background:#087ea4;
+    color:white;
+    padding:13px 21px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.primary:hover{
+    background:#05657f;
+}
+
+.secondary{
+    border:1px solid #9dcfdb;
+    background:white;
+    color:#075985;
+    padding:12px 18px;
+    border-radius:10px;
+    font-weight:bold;
+}
+
+.title{
+    margin-bottom:25px;
+}
+
+.title h2{
+    color:#000;
+    font-size:31px;
+    margin:0 0 7px;
+}
+
+.title p{
+    color:#718096;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.full{
+    grid-column:1/-1;
+}
+
+.field label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:8px;
+}
+
+.required{
+    color:red;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:13px;
+    border:1px solid #b7dbe5;
+    border-radius:10px;
+    background:#fbfeff;
+    outline:none;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:#087ea4;
+}
+
+textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+.phone{
+    display:grid;
+    grid-template-columns:240px 1fr;
+    gap:10px;
+}
+
+.note{
+    color:#718096;
+    font-size:12px;
+    margin-top:5px;
+}
+
+.specialists{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+.specialist{
+    border:1px solid #c5e1e9;
+    background:white;
+    border-radius:13px;
+    padding:15px;
+    transition:.15s;
+}
+
+.specialist:hover{
+    border-color:#087ea4;
+    transform:translateY(-2px);
+}
+
+.specialist.selected{
+    border:2px solid #087ea4;
+    background:#dff7ff;
+}
+
+.specialist-icon{
+    font-size:28px;
+    margin-bottom:7px;
+}
+
+.specialist strong{
+    display:block;
+    font-size:14px;
+}
+
+.specialist small{
+    color:#718096;
+}
+
+.actions{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:25px;
+}
+
+.question{
+    background:#f2fbfd;
+    border:1px solid #c8e6ed;
+    border-radius:17px;
+    padding:23px;
+}
+
+.question h3{
+    line-height:1.5;
+}
+
+.alert{
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:18px;
+    font-weight:bold;
+}
+
+.info{
+    background:#e1f5ff;
+    color:#075985;
+}
+
+.warning{
+    background:#fff2c7;
+    color:#745900;
+}
+
+.danger{
+    background:#ffe0e0;
+    color:#9c0000;
+}
+
+.success{
+    background:#ddf7e5;
+    color:#166534;
+}
+
+/* DOCTOR */
+
+.doctor-layout{
+    display:grid;
+    grid-template-columns:270px 1fr;
+    gap:20px;
+}
+
+.sidebar{
+    background:white;
+    border:1px solid #c7e5ed;
+    border-radius:18px;
+    padding:18px;
+    height:max-content;
+    position:sticky;
+    top:95px;
+}
+
+.sidebar h3{
+    margin-top:5px;
+}
+
+.side-item{
+    padding:11px;
+    border-radius:9px;
+    margin-bottom:6px;
+    cursor:pointer;
+    font-weight:bold;
+    color:#315664;
+}
+
+.side-item:hover,
+.side-item.active{
+    background:#def6fc;
+    color:#075985;
+}
+
+.side-speciality{
+    margin-left:10px;
+    font-size:13px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:10px;
+    margin:20px 0;
+}
+
+.stat{
+    background:white;
+    padding:15px;
+    border:1px solid #c7e5ed;
+    border-radius:13px;
+}
+
+.stat span{
+    font-size:11px;
+    color:#718096;
+    display:block;
+}
+
+.stat strong{
+    font-size:27px;
+    display:block;
+    margin-top:5px;
+}
+
+.patient{
+    background:white;
+    border:1px solid #d0e8ee;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:10px;
+    cursor:pointer;
+}
+
+.patient:hover,
+.patient.active{
+    background:#edfbfe;
+    border-color:#087ea4;
+}
+
+.badge{
+    display:inline-block;
+    padding:5px 8px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:bold;
+    margin-top:6px;
+    margin-right:4px;
+}
+
+.new{
+    background:#dff2ff;
+    color:#075985;
+}
+
+.old{
+    background:#fff0bb;
+    color:#725900;
+}
+
+.emergency{
+    background:#ffe0e0;
+    color:#a00000;
+}
+
+.pending{
+    background:#eee4ff;
+    color:#6420a0;
+}
+
+.completed{
+    background:#dcf7e5;
+    color:#166534;
+}
+
+.detail{
+    margin-bottom:15px;
+}
+
+.detail b{
+    display:block;
+    color:#687d86;
+    font-size:12px;
+}
+
+.detail span{
+    display:block;
+    margin-top:4px;
+}
+
+.timeline{
+    border-left:2px solid #b9dce5;
+    padding-left:20px;
+    margin-left:8px;
+}
+
+.timeline-item{
+    position:relative;
+    margin-bottom:20px;
+}
+
+.timeline-item:before{
+    content:"";
+    position:absolute;
+    left:-26px;
+    top:4px;
+    width:10px;
+    height:10px;
+    background:#087ea4;
+    border-radius:50%;
+}
+
+.timeline-item strong{
+    display:block;
+}
+
+.timeline-item small{
+    color:#718096;
+}
+
+.file{
+    background:#f2fafc;
+    padding:10px;
+    border-radius:8px;
+    margin-bottom:7px;
+}
+
+hr{
+    border:0;
+    border-top:1px solid #e1edf0;
+    margin:25px 0;
+}
+
+footer{
+    padding:25px;
+    text-align:center;
+    color:#718096;
+    font-size:12px;
+}
+
+@media(max-width:950px){
+
+    .specialists{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .stats{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .doctor-layout{
+        grid-template-columns:1fr;
+    }
+
+    .sidebar{
+        position:static;
+    }
+}
+
+@media(max-width:650px){
+
+    header{
+        flex-wrap:wrap;
+        gap:12px;
+    }
+
+    .nav{
+        width:100%;
+        justify-content:flex-end;
+    }
+
+    .portal,
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .specialists{
+        grid-template-columns:1fr;
+    }
+
+    .phone{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .page{
+        padding:25px 4%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+AYUSH HEALTHCARE
+</div>
+
+<div class="nav">
+
+<select id="language" class="lang">
+<option value="en">English</option>
+<option value="ta">தமிழ்</option>
+<option value="hi">हिन्दी</option>
+<option value="ml">മലയാളം</option>
+<option value="te">తెలుగు</option>
+<option value="kn">ಕನ್ನಡ</option>
+<option value="bn">বাংলা</option>
+<option value="mr">मराठी</option>
+<option value="gu">ગુજરાતી</option>
+<option value="pa">ਪੰਜਾਬੀ</option>
+<option value="ur">اردو</option>
+<option value="fr">Français</option>
+<option value="de">Deutsch</option>
+<option value="es">Español</option>
+<option value="ar">العربية</option>
+<option value="pt">Português</option>
+<option value="zh">中文</option>
+<option value="ja">日本語</option>
+<option value="ko">한국어</option>
+<option value="ru">Русский</option>
+</select>
+
+<button onclick="goHome()">
+Home
+</button>
+
+</div>
+
+</header>
+
+<div id="app"></div>
+
+<footer>
+AYUSH HEALTHCARE • Healthcare Case Management Prototype
+</footer>
+
+<script>
+
+/* =====================================================
+LANGUAGE
+===================================================== */
+
+const LANG={
+
+en:{
+patient:"Patient Portal",
+doctor:"Doctor Portal",
+start:"Start Patient Portal",
+records:"Patient Records",
+details:"Patient Details",
+name:"Full Name",
+age:"Age",
+gender:"Gender",
+mobile:"Mobile Number",
+email:"Email Address",
+id:"Patient ID",
+problem:"Main Problem",
+specialist:"Required Specialist",
+care:"Medicine / Care Type",
+choose:"Choose",
+next:"Next",
+back:"Back",
+submit:"Submit Case",
+questions:"Health Questions",
+overview:"Case Overview",
+voice:"🎙️ Speak Answer",
+consent:"I understand this is a healthcare information prototype and not a diagnosis.",
+register:"Register Doctor",
+login:"Doctor Login",
+password:"Password",
+qualification:"Qualification",
+experience:"Years of Experience",
+dashboard:"Doctor Dashboard",
+allCases:"All Cases",
+assign:"Assign Doctor",
+review:"Doctor Review",
+save:"Save Review",
+complete:"Mark Completed",
+timeline:"Case Timeline",
+new:"New Case",
+old:"Old Case",
+emergency:"Emergency",
+pending:"Pending",
+completed:"Completed"
+},
+
+ta:{
+patient:"நோயாளர் பகுதி",
+doctor:"மருத்துவர் பகுதி",
+start:"நோயாளர் பகுதியை தொடங்கவும்",
+records:"நோயாளர் பதிவுகள்",
+details:"நோயாளர் விவரங்கள்",
+name:"முழுப் பெயர்",
+age:"வயது",
+gender:"பாலினம்",
+mobile:"கைபேசி எண்",
+email:"மின்னஞ்சல்",
+id:"நோயாளர் ID",
+problem:"முக்கிய பிரச்சினை",
+specialist:"தேவையான நிபுணர்",
+care:"மருத்துவ முறை",
+choose:"தேர்வு செய்யவும்",
+next:"அடுத்து",
+back:"பின்னால்",
+submit:"வழக்கை சமர்ப்பிக்கவும்",
+questions:"உடல்நல கேள்விகள்",
+overview:"வழக்கு சுருக்கம்",
+voice:"🎙️ குரலில் பதிலளிக்கவும்",
+consent:"இது மருத்துவ தகவல் prototype; diagnosis அல்ல என்பதை புரிந்துகொண்டேன்.",
+register:"மருத்துவரை பதிவு செய்யவும்",
+login:"மருத்துவர் உள்நுழைவு",
+password:"கடவுச்சொல்",
+qualification:"தகுதி",
+experience:"அனுபவ ஆண்டுகள்",
+dashboard:"மருத்துவர் Dashboard",
+allCases:"அனைத்து வழக்குகள்",
+assign:"மருத்துவரை ஒதுக்கவும்",
+review:"மருத்துவர் மதிப்பாய்வு",
+save:"மதிப்பாய்வை சேமிக்கவும்",
+complete:"முடிந்ததாக குறிக்கவும்",
+timeline:"வழக்கு காலவரிசை",
+new:"புதிய வழக்கு",
+old:"பழைய வழக்கு",
+emergency:"அவசரம்",
+pending:"நிலுவை",
+completed:"முடிந்தது"
+}
+
+};
+
+let currentLang=
+localStorage.getItem("AYUSH_LANGUAGE")||"en";
+
+function tr(key){
+
+return LANG[currentLang]?.[key]||
+LANG.en[key]||
+key;
+
+}
+
+document.getElementById("language").value=currentLang;
+
+document.getElementById("language").onchange=function(){
+
+currentLang=this.value;
+
+localStorage.setItem(
+"AYUSH_LANGUAGE",
+currentLang
+);
+
+render();
+
+};
+
+/* =====================================================
+COUNTRIES
+===================================================== */
+
+const countries=[
+
+["India","+91",10],
+["United States","+1",10],
+["Canada","+1",10],
+["United Kingdom","+44",10],
+["Australia","+61",9],
+["New Zealand","+64",9],
+["France","+33",9],
+["Germany","+49",10],
+["Italy","+39",10],
+["Spain","+34",9],
+["Brazil","+55",11],
+["Mexico","+52",10],
+["Argentina","+54",10],
+["Chile","+56",9],
+["China","+86",11],
+["Japan","+81",10],
+["South Korea","+82",10],
+["Singapore","+65",8],
+["Malaysia","+60",10],
+["Indonesia","+62",11],
+["Thailand","+66",9],
+["Vietnam","+84",9],
+["Philippines","+63",10],
+["Bangladesh","+880",10],
+["Pakistan","+92",10],
+["Sri Lanka","+94",9],
+["Nepal","+977",10],
+["Bhutan","+975",8],
+["Maldives","+960",7],
+["UAE","+971",9],
+["Saudi Arabia","+966",9],
+["Qatar","+974",8],
+["Kuwait","+965",8],
+["Oman","+968",8],
+["Bahrain","+973",8],
+["South Africa","+27",9],
+["Nigeria","+234",10],
+["Kenya","+254",9],
+["Egypt","+20",10],
+["Morocco","+212",9],
+["Turkey","+90",10],
+["Russia","+7",10],
+["Ukraine","+380",9],
+["Sweden","+46",9],
+["Norway","+47",8],
+["Denmark","+45",8],
+["Finland","+358",10],
+["Netherlands","+31",9],
+["Belgium","+32",9],
+["Switzerland","+41",9],
+["Austria","+43",10],
+["Poland","+48",9],
+["Greece","+30",10]
+];
+
+/* =====================================================
+SPECIALITIES
+===================================================== */
+
+const SPECIALITIES=[
+
+["general","🩺","General Medicine"],
+["cardiology","❤️","Cardiology"],
+["neurology","🧠","Neurology"],
+["gastro","🫃","Gastroenterology"],
+["orthopedic","🦴","Orthopedics"],
+["dermatology","🧴","Dermatology"],
+["ophthalmology","👁️","Ophthalmology"],
+["ent","👂","ENT"],
+["dental","🦷","Dental"],
+["pulmonology","🫁","Pulmonology"],
+["urology","🫘","Urology"],
+["gynecology","🌸","Gynecology"],
+["pediatrics","👶","Pediatrics"],
+["mental","🧘","Mental Health"],
+["endocrinology","🧬","Endocrinology"],
+["nephrology","🫘","Nephrology"],
+["hepatology","🫀","Hepatology"],
+["oncology","🎗️","Oncology"],
+["hematology","🩸","Hematology"],
+["rheumatology","🦵","Rheumatology"],
+["allergy","🤧","Allergy / Immunology"],
+["infectious","🦠","Infectious Disease"],
+["plastic","🧑‍⚕️","Plastic Surgery"],
+["surgery","🏥","General Surgery"],
+["neurosurgery","🧠","Neurosurgery"],
+["cardiac","❤️‍🩹","Cardiac Surgery"],
+["vascular","🩸","Vascular Surgery"],
+["emergency","🚑","Emergency Medicine"],
+["ayurveda","🌿","Ayurveda"],
+["siddha","🌱","Siddha"],
+["homeopathy","🌼","Homeopathy"],
+["acupuncture","📍","Acupuncture"],
+["physio","🏃","Physiotherapy"],
+["nutrition","🥗","Nutrition"],
+["pain","💠","Pain Medicine"],
+["geriatrics","👴","Geriatrics"],
+["sports","⚽","Sports Medicine"]
+];
+
+/* =====================================================
+PROBLEMS + QUESTIONS
+===================================================== */
+
+const QUESTIONS={
+
+stomach:[
+"Where exactly is the stomach or abdominal discomfort?",
+"How does it feel — cramping, burning, pressure, bloating or something else?",
+"When did it start?",
+"Does it stay continuously or come and go?",
+"How severe or uncomfortable is it?",
+"Has this happened before?",
+"Does eating or an empty stomach affect it?",
+"Are there other symptoms such as vomiting, loose stools, constipation or fever?"
+],
+
+headache:[
+"Where exactly is the headache?",
+"Does it feel like pressure, throbbing, tightness or something else?",
+"When did it start?",
+"How often does it happen?",
+"How severe is it?",
+"Has this happened before?",
+"Does light, sound or screen use affect it?",
+"Are there other symptoms such as nausea, dizziness or vision changes?"
+],
+
+fever:[
+"When did the fever or feeling of fever begin?",
+"Have you measured your temperature?",
+"Does it come and go or remain?",
+"Are there chills, sweating or body aches?",
+"How is your energy compared with normal?",
+"Have you had a similar illness before?",
+"Are there other symptoms such as cough, sore throat, vomiting, loose stools or rash?"
+],
+
+cough:[
+"When did the cough begin?",
+"Is it dry or with mucus?",
+"Does it happen continuously or at certain times?",
+"How much does it affect your normal activities?",
+"Have you had this before?",
+"Do you notice fever, wheezing, chest discomfort or breathing difficulty?"
+],
+
+chest:[
+"Where exactly is the chest discomfort?",
+"How would you describe the sensation?",
+"When did it begin?",
+"Does it stay or come and go?",
+"How severe is it?",
+"Has this happened before?",
+"Does activity, rest, breathing or eating affect it?",
+"Do you notice breathlessness, fainting, sweating or nausea?"
+],
+
+skin:[
+"Where exactly is the skin problem?",
+"What does it look or feel like?",
+"When did it begin?",
+"Is it continuous or occasional?",
+"How uncomfortable or itchy is it?",
+"Have you had this before?",
+"Did you use a new product, medicine, food or cosmetic before it began?"
+],
+
+eye:[
+"Which eye is affected?",
+"What are you noticing — pain, redness, itching, watering or vision change?",
+"When did it begin?",
+"Is it continuous or intermittent?",
+"How much does it affect your activities?",
+"Has this happened before?",
+"Do you notice injury, discharge or light sensitivity?"
+],
+
+ear:[
+"Is the concern in the ear, nose, throat or more than one area?",
+"What symptoms are you noticing?",
+"When did it begin?",
+"Is it continuous or occasional?",
+"How severe is it?",
+"Have you had this before?",
+"Do you notice fever, discharge, hearing change or difficulty swallowing?"
+],
+
+bone:[
+"Which bone, joint or muscle area is affected?",
+"What type of discomfort are you experiencing?",
+"When did it begin?",
+"Is it continuous or occasional?",
+"How much does it affect movement?",
+"Have you had this before?",
+"Was there an injury, fall or unusual physical activity?"
+],
+
+dental:[
+"Which tooth or mouth area is affected?",
+"Is it pain, sensitivity, swelling or something else?",
+"When did it begin?",
+"Is it continuous or occasional?",
+"How severe is it?",
+"Have you had this before?",
+"Does hot, cold, sweet food or chewing affect it?"
+],
+
+urinary:[
+"What urinary problem are you noticing?",
+"When did it begin?",
+"Does it happen every time or occasionally?",
+"How uncomfortable is it?",
+"Have you had this before?",
+"Do you notice fever, back pain, blood in urine or difficulty passing urine?"
+],
+
+mental:[
+"What is your main concern — stress, sleep, mood or something else?",
+"When did you first notice it?",
+"Does it happen continuously or at certain times?",
+"How much does it interfere with daily activities?",
+"Has this happened before?",
+"Are there changes in sleep, appetite, concentration or routine?"
+],
+
+general:[
+"What is the main health concern?",
+"Where exactly do you notice it?",
+"How would you describe it?",
+"When did it begin?",
+"How often does it happen?",
+"How severe or uncomfortable is it?",
+"Has this happened before?",
+"Are there any other symptoms?"
+]
+
+};
+
+const CARE=[
+"Modern / Allopathic Medicine",
+"Ayurveda",
+"Siddha",
+"Homeopathy",
+"Unani",
+"Acupuncture",
+"Yoga & Naturopathy",
+"Integrative / Combined Care",
+"Not Sure"
+];
+
+/* =====================================================
+PATIENT STATE
+===================================================== */
+
+let patient={};
+
+function resetPatient(){
+
+patient={
+name:"",
+age:"",
+gender:"",
+country:"India",
+mobile:"",
+email:"",
+id:"",
+problem:"",
+specialist:"",
+care:"",
+answers:{},
+files:[],
+consent:false
+};
+
+}
+
+/* =====================================================
+GENERAL STATE
+===================================================== */
+
+let page="home";
+
+let questionIndex=0;
+
+let doctorFilter="all";
+
+let selectedCase=null;
+
+let loggedDoctor=null;
+
+/* =====================================================
+STORAGE
+===================================================== */
+
+function records(){
+
+return JSON.parse(
+localStorage.getItem("AYUSH_PATIENT_RECORDS")||"[]"
+);
+
+}
+
+function saveRecords(data){
+
+localStorage.setItem(
+"AYUSH_PATIENT_RECORDS",
+JSON.stringify(data)
+);
+
+}
+
+function doctors(){
+
+return JSON.parse(
+localStorage.getItem("AYUSH_DOCTORS")||"[]"
+);
+
+}
+
+function saveDoctors(data){
+
+localStorage.setItem(
+"AYUSH_DOCTORS",
+JSON.stringify(data)
+);
+
+}
+
+function newId(){
+
+return "AY-"+Date.now().toString().slice(-9);
+
+}
+
+/* =====================================================
+ESCAPE
+===================================================== */
+
+function esc(value){
+
+return String(value??"")
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
+
+}
+
+/* =====================================================
+HOME
+===================================================== */
+
+function goHome(){
+
+page="home";
+selectedCase=null;
+loggedDoctor=null;
+
+render();
+
+}
+
+function renderHome(){
+
+document.getElementById("app").innerHTML=`
+
+<section class="page">
+
+<div class="hero">
+
+<h1>AYUSH HEALTHCARE</h1>
+
+<p>
+A structured healthcare case-management system where patients
+can submit their health information and registered healthcare
+professionals can review and manage cases.
+</p>
+
+<div class="portal">
+
+<div class="card">
+
+<div class="icon">🧑‍🦽</div>
+
+<h2>${tr("patient")}</h2>
+
+<p>
+Fill your personal details, choose the required specialist,
+answer health-related questions and submit your case.
+</p>
+
+<button class="primary"
+onclick="startPatient()">
+
+${tr("start")}
+
+</button>
+
+</div>
+
+<div class="card">
+
+<div class="icon">👨‍⚕️</div>
+
+<h2>${tr("doctor")}</h2>
+
+<p>
+Register as a doctor or login using your registered account
+to review patient cases.
+</p>
+
+<button class="primary"
+onclick="doctorPortal()">
+
+${tr("doctor")}
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+`;
+
+}
+
+/* =====================================================
+PATIENT
+===================================================== */
+
+function startPatient(){
+
+resetPatient();
+
+questionIndex=0;
+
+page="patient";
+
+render();
+
+}
+
+function renderPatient(){
+
+document.getElementById("app").innerHTML=`
+
+<section class="page">
+
+<div class="container">
+
+<div class="form-card">
+
+<div class="title">
+
+<h2>${tr("details")}</h2>
+
+<p>
+Fill the form from top to bottom. Your entered information
+will remain saved while you move through the form.
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="field">
+
+<label>
+${tr("name")} <span class="required">*</span>
+</label>
+
+<input id="pName"
+value="${esc(patient.name)}">
+
+</div>
+
+<div class="field">
+
+<label>
+${tr("age")} <span class="required">*</span>
+</label>
+
+<input id="pAge"
+type="number"
+min="0"
+max="120"
+value="${esc(patient.age)}">
+
+</div>
+
+<div class="field">
+
+<label>
+${tr("gender")} <span class="required">*</span>
+</label>
+
+<select id="pGender">
+
+<option value="">
+${tr("choose")}
+</option>
+
+<option value="Male"
+${patient.gender==="Male"?"selected":""}>
+Male
+</option>
+
+<option value="Female"
+${patient.gender==="Female"?"selected":""}>
+Female
+</option>
+
+<option value="Other"
+${patient.gender==="Other"?"selected":""}>
+Other
+</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label>
+${tr("mobile")} <span class="required">*</span>
+</label>
+
+<div class="phone">
+
+<select id="pCountry">
+
+${countries.map(c=>`
+
+<option value="${esc(c[0])}"
+${patient.country===c[0]?"selected":""}>
+${c[0]} (${c[1]})
+</option>
+
+`).join("")}
+
+</select>
+
+<input
+id="pMobile"
+inputmode="numeric"
+value="${esc(patient.mobile)}"
+placeholder="Mobile number">
+
+</div>
+
+<div id="phoneMessage"
+class="note"></div>
+
+</div>
+
+<div class="field">
+
+<label>${tr("email")}</label>
+
+<input id="pEmail"
+type="email"
+value="${esc(patient.email)}">
+
+<div class="note">
+Optional
+</div>
+
+</div>
+
+<div class="field">
+
+<label>${tr("id")}</label>
+
+<input id="pId"
+value="${esc(patient.id)}"
+placeholder="Optional">
+
+</div>
+
+<div class="field full">
+
+<label>
+${tr("problem")} <span class="required">*</span>
+</label>
+
+<select id="pProblem">
+
+<option value="">
+${tr("choose")}
+</option>
+
+<option value="stomach"
+${patient.problem==="stomach"?"selected":""}>
+Stomach / Abdominal Pain
+</option>
+
+<option value="headache"
+${patient.problem==="headache"?"selected":""}>
+Headache / Migraine
+</option>
+
+<option value="fever"
+${patient.problem==="fever"?"selected":""}>
+Fever
+</option>
+
+<option value="cough"
+${patient.problem==="cough"?"selected":""}>
+Cough / Breathing Problem
+</option>
+
+<option value="chest"
+${patient.problem==="chest"?"selected":""}>
+Chest Discomfort
+</option>
+
+<option value="skin"
+${patient.problem==="skin"?"selected":""}>
+Skin Problem
+</option>
+
+<option value="eye"
+${patient.problem==="eye"?"selected":""}>
+Eye Problem
+</option>
+
+<option value="ear"
+${patient.problem==="ear"?"selected":""}>
+Ear / Nose / Throat
+</option>
+
+<option value="bone"
+${patient.problem==="bone"?"selected":""}>
+Bone / Joint Pain
+</option>
+
+<option value="dental"
+${patient.problem==="dental"?"selected":""}>
+Dental Problem
+</option>
+
+<option value="urinary"
+${patient.problem==="urinary"?"selected":""}>
+Urinary Problem
+</option>
+
+<option value="mental"
+${patient.problem==="mental"?"selected":""}>
+Stress / Sleep / Emotional Concern
+</option>
+
+<option value="general"
+${patient.problem==="general"?"selected":""}>
+General Health Concern
+</option>
+
+</select>
+
+</div>
+
+<div class="field full">
+
+<label>
+${tr("specialist")} <span class="required">*</span>
+</label>
+
+<!--
+IMPORTANT:
+Specialist buttons do NOT call render().
+They only change patient.specialist.
+Therefore all fields above remain exactly as entered.
+-->
+
+<div class="specialists">
+
+${SPECIALITIES.map(s=>`
+
+<div
+class="specialist ${patient.specialist===s[0]?"selected":""}"
+data-speciality="${s[0]}">
+
+<div class="specialist-icon">
+${s[1]}
+</div>
+
+<strong>
+${s[2]}
+</strong>
+
+<small>
+${s[2]}
+</small>
+
+</div>
+
+`).join("")}
+
+</div>
+
+</div>
+
+<div class="field full">
+
+<label>
+${tr("care")} <span class="required">*</span>
+</label>
+
+<select id="pCare">
+
+<option value="">
+${tr("choose")}
+</option>
+
+${CARE.map(c=>`
+
+<option
+${patient.care===c?"selected":""}>
+${c}
+</option>
+
+`).join("")}
+
+</select>
+
+</div>
+
+<div class="field full">
+
+<label>
+
+<input
+id="pConsent"
+type="checkbox"
+style="width:auto"
+${patient.consent?"checked":""}>
+
+${tr("consent")}
+
+</label>
+
+</div>
+
+</div>
+
+<div class="actions">
+
+<button class="secondary"
+onclick="goHome()">
+
+${tr("back")}
+
+</button>
+
+<button class="primary"
+onclick="patientNext()">
+
+${tr("next")}
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+`;
+
+setupPatient();
+
+}
+
+/* =====================================================
+PATIENT FORM SETUP
+===================================================== */
+
+function setupPatient(){
+
+/*
+SAVE TEXT FIELDS LIVE.
+This means even if something causes a UI refresh,
+entered data is already inside patient object.
+*/
+
+document.getElementById("pName").oninput=
+e=>patient.name=e.target.value;
+
+document.getElementById("pAge").oninput=
+e=>patient.age=e.target.value;
+
+document.getElementById("pGender").onchange=
+e=>patient.gender=e.target.value;
+
+document.getElementById("pEmail").oninput=
+e=>patient.email=e.target.value;
+
+document.getElementById("pId").oninput=
+e=>patient.id=e.target.value;
+
+document.getElementById("pProblem").onchange=
+e=>patient.problem=e.target.value;
+
+document.getElementById("pCare").onchange=
+e=>patient.care=e.target.value;
+
+document.getElementById("pConsent").onchange=
+e=>patient.consent=e.target.checked;
+
+const country=
+document.getElementById("pCountry");
+
+const mobile=
+document.getElementById("pMobile");
+
+/*
+COUNTRY PHONE IS OPTIONAL VALIDATION LOGIC
+FOR MOBILE ITSELF REQUIRED.
+*/
+
+country.onchange=function(){
+
+patient.country=this.value;
+
+patient.mobile="";
+
+mobile.value="";
+
+phoneStatus();
+
+};
+
+mobile.oninput=function(){
+
+const c=
+countries.find(x=>x[0]===country.value);
+
+this.value=
+this.value.replace(/\D/g,"");
+
+if(c){
+
+this.value=
+this.value.slice(0,c[2]);
+
+}
+
+patient.mobile=this.value;
+
+phoneStatus();
+
+};
+
+/*
+CRITICAL FIX:
+No render() here.
+*/
+
+document.querySelectorAll(".specialist")
+.forEach(button=>{
+
+button.onclick=function(){
+
+patient.specialist=
+this.dataset.speciality;
+
+document.querySelectorAll(".specialist")
+.forEach(x=>
+x.classList.remove("selected")
+);
+
+this.classList.add("selected");
+
+};
+
+});
+
+phoneStatus();
+
+}
+
+function phoneStatus(){
+
+const c=
+countries.find(
+x=>x[0]===patient.country
+);
+
+const box=
+document.getElementById("phoneMessage");
+
+if(c && box){
+
+box.textContent=
+`${c[1]} • ${patient.mobile.length}/${c[2]} digits`;
+
+}
+
+}
+
+/* =====================================================
+PATIENT NEXT
+===================================================== */
+
+function patientNext(){
+
+if(
+!patient.name||
+!patient.age||
+!patient.gender||
+!patient.mobile||
+!patient.problem||
+!patient.specialist||
+!patient.care
+){
+
+alert(
+"Please complete all required (*) fields."
+);
+
+return;
+
+}
+
+const c=
+countries.find(
+x=>x[0]===patient.country
+);
+
+if(c &&
+patient.mobile.length!==c[2]){
+
+alert(
+`${c[0]} requires ${c[2]} digits.`
+);
+
+return;
+
+}
+
+if(!patient.consent){
+
+alert(
+"Please accept the information notice."
+);
+
+return;
+
+}
+
+if(!patient.id){
+
+patient.id=newId();
+
+}
+
+questionIndex=0;
+
+page="questions";
+
+render();
+
+}
+
+/* =====================================================
+QUESTIONS
+===================================================== */
+
+function questionList(){
+
+return QUESTIONS[patient.problem]||
+QUESTIONS.general;
+
+}
+
+function renderQuestions(){
+
+const list=questionList();
+
+const q=list[questionIndex];
+
+document.getElementById("app").innerHTML=`
+
+<section class="page">
+
+<div class="container">
+
+<div class="form-card">
+
+<div class="title">
+
+<h2>${tr("questions")}</h2>
+
+<p>
+Question ${questionIndex+1}
+of ${list.length}
+</p>
+
+</div>
+
+<div class="question">
+
+<h3>
+${esc(q)}
+</h3>
+
+<textarea id="answer"
+placeholder="Type your answer here...">${esc(
+patient.answers[questionIndex]||""
+)}</textarea>
+
+<br><br>
+
+<button class="secondary"
+onclick="voiceInput()">
+
+${tr("voice")}
+
+</button>
+
+</div>
+
+<div class="actions">
+
+<button class="secondary"
+onclick="questionBack()">
+
+${tr("back")}
+
+</button>
+
+<button class="primary"
+onclick="questionNext()">
+
+${
+questionIndex===list.length-1
+?tr("overview")
+:tr("next")
+}
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+`;
+
+}
+
+function saveAnswer(){
+
+const input=
+document.getElementById("answer");
+
+if(input){
+
+patient.answers[questionIndex]=
+input.value.trim();
+
+}
+
+}
+
+function questionNext(){
+
+saveAnswer();
+
+const list=questionList();
+
+if(questionIndex<list.length-1){
+
+questionIndex++;
+
+render();
+
+}else{
+
+page="overview";
+
+render();
+
+}
+
+}
+
+function questionBack(){
+
+saveAnswer();
+
+if(questionIndex>0){
+
+questionIndex--;
+
+render();
+
+}else{
+
+page="patient";
+
+render();
+
+}
+
+}
+
+/* =====================================================
+VOICE
+===================================================== */
+
+function voiceInput(){
+
+const Speech=
+window.SpeechRecognition||
+window.webkitSpeechRecognition;
+
+if(!Speech){
+
+alert(
+"Voice input is not supported by this browser."
+);
+
+return;
+
+}
+
+const recognition=new Speech();
+
+const langs={
+en:"en-IN",
+ta:"ta-IN",
+hi:"hi-IN",
+ml:"ml-IN",
+te:"te-IN",
+kn:"kn-IN",
+bn:"bn-IN",
+mr:"mr-IN",
+gu:"gu-IN",
+pa:"pa-IN",
+ur:"ur-PK",
+fr:"fr-FR",
+de:"de-DE",
+es:"es-ES",
+ar:"ar-SA",
+pt:"pt-PT",
+zh:"zh-CN",
+ja:"ja-JP",
+ko:"ko-KR",
+ru:"ru-RU"
+};
+
+recognition.lang=
+langs[currentLang]||"en-IN";
+
+recognition.onresult=function(e){
+
+document.getElementById("answer").value=
+e.results[0][0].transcript;
+
+};
+
+recognition.start();
+
+}
+
+/* =====================================================
+CLASSIFICATION
+===================================================== */
+
+function classify(){
+
+const text=
+Object.values(patient.answers)
+.join(" ")
+.toLowerCase();
+
+const emergencyWords=[
+"cannot breathe",
+"difficulty breathing",
+"severe chest",
+"fainting",
+"unconscious",
+"heavy bleeding",
+"severe bleeding",
+"seizure",
+"stroke"
+];
+
+if(
+emergencyWords.some(x=>text.includes(x))
+){
+
+return "Emergency";
+
+}
+
+if(
+text.includes("before")||
+text.includes("previous")||
+text.includes("again")||
+text.includes("recurring")
+){
+
+return "Old Case";
+
+}
+
+return "New Case";
+
+}
+
+/* =====================================================
+OVERVIEW
+===================================================== */
+
+function renderOverview(){
+
+const list=questionList();
+
+const category=classify();
+
+document.getElementById("app").innerHTML=`
+
+<section class="page">
+
+<div class="container">
+
+<div class="form-card">
+
+<div class="title">
+
+<h2>${tr("overview")}</h2>
+
+<p>
+Review everything before submitting the patient case.
+</p>
+
+</div>
+
+<div class="alert ${
+category==="Emergency"
+?"danger"
+:category==="Old Case"
+?"warning"
+:"info"
+}">
+
+Case Classification:
+<strong>
+${category}
+</strong>
+
+</div>
+
+<h3>Patient Information</h3>
+
+<br>
+
+<div class="grid">
+
+${detail("Name",patient.name)}
+
+${detail("Age",patient.age)}
+
+${detail("Gender",patient.gender)}
+
+${detail(
+"Mobile",
+patient.country+" "+patient.mobile
+)}
+
+${detail(
+"Problem",
+problemName(patient.problem)
+)}
+
+${detail(
+"Specialist",
+specialistName(patient.specialist)
+)}
+
+${detail(
+"Medicine / Care",
+patient.care
+)}
+
+</div>
+
+<hr>
+
+<h3>Patient Answers</h3>
+
+<br>
+
+${list.map((q,i)=>`
+
+<div class="detail">
+
+<b>${esc(q)}</b>
+
+<span>
+${esc(patient.answers[i]||"Not answered")}
+</span>
+
+</div>
+
+`).join("")}
+
+<hr>
+
+<h3>Previous Reports / Files</h3>
+
+<br>
+
+<input
+id="patientFiles"
+type="file"
+multiple
+accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+
+<div class="note">
+Optional
+</div>
+
+<div class="actions">
+
+<button class="secondary"
+onclick="questionBack()">
+
+${tr("back")}
+
+</button>
+
+<button class="primary"
+onclick="submitCase()">
+
+${tr("submit")}
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+`;
+
+}
+
+function detail(label,value){
+
+return `
+<div class="detail">
+<b>${esc(label)}</b>
+<span>${esc(value)}</span>
+</div>
+`;
+
+}
+
+/* =====================================================
+SUBMIT PATIENT
+===================================================== */
+
+function submitCase(){
+
+const fileInput=
+document.getElementById("patientFiles");
+
+if(fileInput){
+
+patient.files=
+Array.from(fileInput.files)
+.map(file=>({
+
+name:file.name,
+size:file.size,
+type:file.type
+
+}));
+
+}
+
+const now=
+new Date().toLocaleString();
+
+const record={
+
+id:patient.id,
+
+createdAt:new Date().toISOString(),
+
+patient:{
+name:patient.name,
+age:patient.age,
+gender:patient.gender,
+country:patient.country,
+mobile:patient.mobile,
+email:patient.email,
+id:patient.id
+},
+
+problem:patient.problem,
+
+specialist:patient.specialist,
+
+care:patient.care,
+
+answers:{...patient.answers},
+
+files:[...patient.files],
+
+classification:classify(),
+
+status:"Pending",
+
+assignedDoctor:null,
+
+assignedAt:null,
+
+doctorAdvice:"",
+
+reviewedAt:null,
+
+completedAt:null,
+
+timeline:[{
+
+event:"Patient submitted case",
+date:now
+
+}],
+
+language:currentLang
+
+};
+
+const data=records();
+
+data.push(record);
+
+saveRecords(data);
+
+/*
+IMPORTANT:
+AFTER SUBMISSION PATIENT GOES ONLY TO HOME.
+NO RECORDS PAGE.
+*/
+
+resetPatient();
+
+page="home";
+
+alert(
+"Patient case submitted successfully.\n\nCase ID: "+
+record.id
+);
+
+render();
+
+}
+
+/* =====================================================
+DOCTOR PORTAL
+===================================================== */
+
+function doctorPortal(){
+
+page="doctorChoice";
+
+render();
+
+}
+
+function renderDoctorChoice(){
+
+document.getElementById("app").innerHTML=`
+
+<section class="page">
+
+<div class="container">
+
+<div class="portal">
+
+<div class="card">
+
+<div class="icon">
+📝
+</div>
+
+<h2>
+${tr("register")}
+</h2>
+
+<p>
+Register doctor details, qualification, experience,
+speciality and login password.
+</p>
+
+<button class="primary"
+onclick="doctorRegisterPage()">
+
+${tr("register")}
+
+</button>
+
+</div>
+
+<div class="card">
+
+<div class="icon">
+🔐
+</div>
+
+<h2>
+${tr("login")}
+</h2>
+
+<p>
+Login using the Doctor ID and password created during
+doctor registration.
+</p>
+
+<button class="primary"
+onclick="doctorLoginPage()">
+
+${tr("login")}
+
+</button>
+
+</div>
+
+</div>
+
+<div style="text-align:center">
+
+<button class="secondary"
+onclick="goHome()">
+
+${tr("back")}
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+`;
+
+}
+
+/* =====================================================
+DOCTOR REGISTRATION
+===================================================== */
+
+function doctorRegisterPage(){
+
+page="doctorRegister";
+
+render();
+
+}
+
+function renderDoctorRegister(){
+
+document.getElementById("app").innerHTML=`
+
+<section class="page">
+
+<div class="container"
+style="max-width:700px">
+
+<div class="form-card">
+
+<div class="title">
+
+<h2>
+${tr("register")}
+</h2>
+
+<p>
+Create a doctor account for case assignment.
+</p>
+
+</div>
+
+<div class="field">
+
+<label>
+Doctor Name <span class="required">*</span>
+</label>
+
+<input id="dName"
+placeholder="Enter doctor name">
+
+</div>
+
+<br>
+
+<div class="field">
+
+<label>
+Doctor ID <span class="required">*</span>
+</label>
+
+<input id="dId"
+placeholder="Create unique Doctor ID">
+
+</div>
+
+<br>
+
+<div class="field">
+
+<label>
+${tr("specialist")}
+<span class="required">*</span>
+</label>
+
+<select id="dSpeciality">
+
+<option value="">
+${tr("choose")}
+</option>
+
+${SPECIALITIES.map(s=>`
+
+<option value="${s[0]}">
+${s[1]} ${s[2]}
+</option>
+
+`).join("")}
+
+</select>
+
+</div>
+
+<br>
+
+<div class="field">
+
+<label>
+${tr("qualification")}
+<span class="required">*</span>
+</label>
+
+<input id="dQualification"
+placeholder="Example: MBBS, MD, BDS, BAMS...">
+
+</div>
+
+<br>
+
+<div class="field">
+
+<label>
+${tr("experience")}
+<span class="required">*</span>
+</label>
+
+<input id="dExperience"
+type="number"
+min="0"
+placeholder="Years of experience">
+
+</div>
+
+<br>
+
+<div class="field">
+
+<label>
+Doctor Phone
+</label>
+
+<div class="phone">
+
+<select id="dCountry">
+
+${countries.map(c=>`
+
+<option value="${esc(c[0])}">
+${c[0]} (${c[1]})
+</option>
+
+`).join("")}
+
+</select>
+
+<input id="dPhone"
+inputmode="numeric"
+placeholder="Optional phone number">
+
+</div>
+
+<div class="note">
+Phone number is optional. If entered, the selected
+country's number length is applied.
+</div>
+
+</div>
+
+<br>
+
+<div class="field">
+
+<label>
+${tr("password")}
+<span class="required">*</span>
+</label>
+
+<input
+id="dPassword"
+type="password"
+placeholder="Create password">
+
+</div>
+
+<div class="actions">
+
+<button class="secondary"
+onclick="doctorPortal()">
+
+${tr("back")}
+
+</button>
+
+<button class="primary"
+onclick="registerDoctor()">
+
+${tr("register")}
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+`;
+
+setupDoctorPhone();
+
+}
+
+function setupDoctorPhone(){
+
+const country=
+document.getElementById("dCountry");
+
+const phone=
+document.getElementById("dPhone");
+
+phone.oninput=function(){
+
+const c=
+countries.find(
+x=>x[0]===country.value
+);
+
+this.value=
+this.value.replace(/\D/g,"");
+
+if(c){
+
+this.value=
+this.value.slice(0,c[2]);
+
+}
+
+};
+
+}
+
+function registerDoctor(){
+
+const name=
+document.getElementById("dName")
+.value.trim();
+
+const id=
+document.getElementById("dId")
+.value.trim();
+
+const speciality=
+document.getElementById("dSpeciality")
+.value;
+
+const qualification=
+document.getElementById("dQualification")
+.value.trim();
+
+const experience=
+document.getElementById("dExperience")
+.value;
+
+const country=
+document.getElementById("dCountry")
+.value;
+
+const phone=
+document.getElementById("dPhone")
+.value.trim();
+
+const password=
+document.getElementById("dPassword")
+.value;
+
+if(
+!name||
+!id||
+!speciality||
+!qualification||
+experience===""||
+!password
+){
+
+alert(
+"Please complete all required doctor fields."
+);
+
+return;
+
+}
+
+const countryData=
+countries.find(
+x=>x[0]===country
+);
+
+if(
+phone &&
+countryData &&
+phone.length!==countryData[2]
+){
+
+alert(
+`${country} requires ${countryData[2]} digits.`
+);
+
+return;
+
+}
+
+const data=doctors();
+
+if(
+data.some(d=>d.id.toLowerCase()===id.toLowerCase())
+){
+
+alert(
+"Doctor ID already exists."
+);
+
+return;
+
+}
+
+data.push({
+
+id:id,
+name:name,
+speciality:speciality,
+qualification:qualification,
+experience:experience,
+country:country,
+phone:phone,
+password:password,
+registeredAt:new Date().toLocaleString()
+
+});
+
+saveDoctors(data);
+
+alert(
+"Doctor registered successfully.\n\nYou can now login."
+);
+
+page="doctorLogin";
+
+render();
+
+}
+
+/* =====================================================
+DOCTOR LOGIN
+===================================================== */
+
+function doctorLoginPage(){
+
+page="doctorLogin";
+
+render();
+
+}
+
+function renderDoctorLogin(){
+
+document.getElementById("app").innerHTML=`
+
+<section class="page">
+
+<div class="container"
+style="max-width:600px">
+
+<div class="form-card">
+
+<div class="title">
+
+<h2>
+${tr("login")}
+</h2>
+
+<p>
+Login with your registered Doctor ID.
+</p>
+
+</div>
+
+<div class="field">
+
+<label>
+Doctor ID
+</label>
+
+<input id="loginId"
+placeholder="Enter Doctor ID">
+
+</div>
+
+<br>
+
+<div class="field">
+
+<label>
+${tr("password")}
+</label>
+
+<input
+id="loginPassword"
+type="password"
+placeholder="Enter password">
+
+</div>
+
+<div class="actions">
+
+<button class="secondary"
+onclick="doctorPortal()">
+
+${tr("back")}
+
+</button>
+
+<button class="primary"
+onclick="loginDoctor()">
+
+${tr("login")}
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+`;
+
+}
+
+function loginDoctor(){
+
+const id=
+document.getElementById("loginId")
+.value.trim();
+
+const password=
+document.getElementById("loginPassword")
+.value;
+
+const data=doctors();
+
+const doctor=
+data.find(
+d=>
+d.id.toLowerCase()===id.toLowerCase() &&
+d.password===password
+);
+
+if(!doctor){
+
+alert(
+"Invalid Doctor ID or password."
+);
+
+return;
+
+}
+
+loggedDoctor=doctor;
+
+doctorFilter="all";
+
+selectedCase=null;
+
+page="doctorDashboard";
+
+render();
+
+}
+
+/* =====================================================
+DOCTOR DASHBOARD
+===================================================== */
+
+function renderDoctorDashboard(){
+
+if(!loggedDoctor){
+
+page="doctorLogin";
+
+render();
+
+return;
+
+}
+
+const all=records();
+
+const emergency=
+all.filter(
+r=>r.classification==="Emergency"
+).length;
+
+const newCases=
+all.filter(
+r=>r.classification==="New Case"
+).length;
+
+const oldCases=
+all.filter(
+r=>r.classification==="Old Case"
+).length;
+
+const pending=
+all.filter(
+r=>r.status==="Pending"
+).length;
+
+const completed=
+all.filter(
+r=>r.status==="Completed"
+).length;
+
+document.getElementById("app").innerHTML=`
+
+<section class="page">
+
+<div class="container">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+">
+
+<div>
+
+<h1 style="color:#000">
+${tr("dashboard")}
+</h1>
+
+<p style="color:#718096">
+
+Dr. ${esc(loggedDoctor.name)}
+<br>
+
+${specialistName(loggedDoctor.speciality)}
+
+</p>
+
+</div>
+
+<div>
+
+<button class="secondary"
+onclick="doctorDashboardBack()">
+
+${tr("back")}
+
+</button>
+
+<button class="secondary"
+onclick="doctorLogout()">
+
+Logout
+
+</button>
+
+</div>
+
+</div>
+
+<div class="stats">
+
+${stat("Emergency",emergency)}
+
+${stat("New",newCases)}
+
+${stat("Old",oldCases)}
+
+${stat("Pending",pending)}
+
+${stat("Completed",completed)}
+
+${stat("Total",all.length)}
+
+</div>
+
+<div class="doctor-layout">
+
+<div class="sidebar">
+
+<h3>
+Cases
+</h3>
+
+<div
+class="side-item ${doctorFilter==="all"?"active":""}"
+onclick="doctorFilterSet('all')">
+
+📋 All Cases
+(${all.length})
+
+</div>
+
+<div
+class="side-item ${doctorFilter==="mine"?"active":""}"
+onclick="doctorFilterSet('mine')">
+
+👨‍⚕️ My Speciality
+(${all.filter(r=>
+r.specialist===loggedDoctor.speciality
+).length})
+
+</div>
+
+<hr>
+
+<h3>
+Specialities
+</h3>
+
+${SPECIALITIES.map(s=>{
+
+const count=
+all.filter(
+r=>r.specialist===s[0]
+).length;
+
+return `
+
+<div
+class="side-item side-speciality
+${doctorFilter===s[0]?"active":""}"
+onclick="doctorFilterSet('${s[0]}')">
+
+${s[1]} ${s[2]}
+<br>
+<small>
+${count} patient${count===1?"":"s"}
+</small>
+
+</div>
+
+`;
+
+}).join("")}
+
+</div>
+
+<div class="panel">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+">
+
+<div>
+
+<h2>
+${currentDoctorSectionTitle()}
+</h2>
+
+<p style="color:#718096">
+
+Every submitted patient record is visible according
+to the selected section.
+
+</p>
+
+</div>
+
+</div>
+
+<hr>
+
+${
+selectedCase
+?
+caseDetails(selectedCase)
+:
+renderDoctorPatients()
+}
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+`;
+
+}
+
+function stat(label,value){
+
+return `
+<div class="stat">
+<span>${esc(label)}</span>
+<strong>${value}</strong>
+</div>
+`;
+
+}
+
+function currentDoctorSectionTitle(){
+
+if(doctorFilter==="all")
+return tr("allCases");
+
+if(doctorFilter==="mine")
+return specialistName(loggedDoctor.speciality);
+
+return specialistName(doctorFilter);
+
+}
+
+/* =====================================================
+DOCTOR FILTER
+===================================================== */
+
+function doctorFilterSet(value){
+
+doctorFilter=value;
+
+selectedCase=null;
+
+render();
+
+}
+
+/* =====================================================
+DOCTOR PATIENT LIST
+===================================================== */
+
+function filteredDoctorRecords(){
+
+let data=records();
+
+if(doctorFilter==="mine"){
+
+data=data.filter(
+r=>r.specialist===loggedDoctor.speciality
+);
+
+}else if(doctorFilter!=="all"){
+
+data=data.filter(
+r=>r.specialist===doctorFilter
+);
+
+}
+
+return data;
+
+}
+
+function renderDoctorPatients(){
+
+const data=
+filteredDoctorRecords();
+
+if(data.length===0){
+
+return `
+<div class="alert info">
+No patient cases available in this section.
+</div>
+`;
+
+}
+
+return data
+.slice()
+.reverse()
+.map(r=>`
+
+<div
+class="patient"
+onclick="openDoctorCase('${r.id}')">
+
+<strong>
+${esc(r.patient.name)}
+</strong>
+
+<div style="
+font-size:12px;
+color:#718096;
+margin-top:5px;
+">
+
+Case ID:
+${esc(r.id)}
+
+</div>
+
+<div style="
+font-size:12px;
+margin-top:5px;
+">
+
+${problemName(r.problem)}
+
+</div>
+
+<div style="
+font-size:12px;
+margin-top:5px;
+">
+
+${specialistName(r.specialist)}
+
+</div>
+
+<span class="badge ${badgeClass(r.classification)}">
+${esc(r.classification)}
+</span>
+
+<span class="badge ${badgeClass(r.status)}">
+${esc(r.status)}
+</span>
+
+${
+r.assignedDoctor
+?
+`
+<div style="
+font-size:12px;
+margin-top:7px;
+color:#166534;
+">
+
+Handled by:
+Dr. ${esc(r.assignedDoctor.name)}
+
+</div>
+`
+:
+`
+<div style="
+font-size:12px;
+margin-top:7px;
+color:#a00000;
+">
+
+Not assigned yet
+
+</div>
+`
+}
+
+</div>
+
+`).join("");
+
+}
+
+function openDoctorCase(id){
+
+selectedCase=id;
+
+render();
+
+}
+
+/* =====================================================
+CASE DETAILS
+===================================================== */
+
+function caseDetails(id){
+
+const data=records();
+
+const r=
+data.find(x=>x.id===id);
+
+if(!r)return "";
+
+const list=
+QUESTIONS[r.problem]||
+QUESTIONS.general;
+
+const matchingDoctors=
+doctors().filter(
+d=>d.speciality===r.specialist
+);
+
+return `
+
+<div>
+
+<button class="secondary"
+onclick="closeCase()">
+
+← Back to Patient List
+
+</button>
+
+<br><br>
+
+<div class="alert ${
+r.classification==="Emergency"
+?"danger"
+:r.classification==="Old Case"
+?"warning"
+:"info"
+}">
+
+Case Classification:
+<strong>
+${esc(r.classification)}
+</strong>
+
+</div>
+
+<h2>
+Patient Information
+</h2>
+
+<br>
+
+${detail("Patient ID",r.patient.id)}
+
+${detail("Name",r.patient.name)}
+
+${detail(
+"Age / Gender",
+r.patient.age+" / "+r.patient.gender
+)}
+
+${detail(
+"Mobile",
+r.patient.country+" "+r.patient.mobile
+)}
+
+${detail(
+"Email",
+r.patient.email||"Not provided"
+)}
+
+${detail(
+"Submitted",
+new Date(r.createdAt).toLocaleString()
+)}
+
+<hr>
+
+<h2>
+Case Information
+</h2>
+
+<br>
+
+${detail(
+"Problem",
+problemName(r.problem)
+)}
+
+${detail(
+"Required Specialist",
+specialistName(r.specialist)
+)}
+
+${detail(
+"Medicine / Care",
+r.care
+)}
+
+${detail(
+"Case Status",
+r.status
+)}
+
+<hr>
+
+<h2>
+Patient Questions & Answers
+</h2>
+
+<br>
+
+${list.map((q,i)=>`
+
+<div class="detail">
+
+<b>
+${esc(q)}
+</b>
+
+<span>
+${esc(r.answers[i]||"Not answered")}
+</span>
+
+</div>
+
+`).join("")}
+
+<hr>
+
+<h2>
+Patient Files
+</h2>
+
+<br>
+
+${
+r.files.length
+?
+r.files.map(file=>`
+
+<div class="file">
+
+📄 ${esc(file.name)}
+
+</div>
+
+`).join("")
+:
+`
+<p style="color:#718096">
+No files were uploaded.
+</p>
+`
+}
+
+<hr>
+
+<h2>
+${tr("assign")}
+</h2>
+
+<br>
+
+<select id="assignDoctor">
+
+<option value="">
+Choose registered doctor
+</option>
+
+${matchingDoctors.map(d=>`
+
+<option
+value="${esc(d.id)}"
+${r.assignedDoctor?.id===d.id?"selected":""}>
+
+Dr. ${esc(d.name)}
+—
+${specialistName(d.speciality)}
+
+</option>
+
+`).join("")}
+
+</select>
+
+<br><br>
+
+<button class="primary"
+onclick="assignCase('${r.id}')">
+
+${tr("assign")}
+
+</button>
+
+${
+matchingDoctors.length===0
+?
+`
+<div class="alert warning"
+style="margin-top:12px">
+
+No doctor is registered for
+<strong>
+${specialistName(r.specialist)}
+</strong>
+yet.
+
+</div>
+`
+:""
+}
+
+${
+r.assignedDoctor
+?
+`
+<div class="alert success"
+style="margin-top:12px">
+
+<strong>
+Currently handled by:
+</strong>
+
+<br>
+
+Dr. ${esc(r.assignedDoctor.name)}
+
+<br>
+
+Speciality:
+${specialistName(r.assignedDoctor.speciality)}
+
+<br>
+
+Assigned:
+${esc(r.assignedAt)}
+
+</div>
+`
+:""
+}
+
+<hr>
+
+<h2>
+${tr("timeline")}
+</h2>
+
+<br>
+
+<div class="timeline">
+
+${r.timeline.map(item=>`
+
+<div class="timeline-item">
+
+<strong>
+${esc(item.event)}
+</strong>
+
+<small>
+${esc(item.date)}
+</small>
+
+</div>
+
+`).join("")}
+
+</div>
+
+<hr>
+
+<h2>
+${tr("review")}
+</h2>
+
+<br>
+
+<textarea
+id="doctorReview"
+placeholder="Enter doctor review / suggestions...">${esc(
+r.doctorAdvice||""
+)}</textarea>
+
+<br><br>
+
+<button class="primary"
+onclick="saveDoctorReview('${r.id}')">
+
+${tr("save")}
+
+</button>
+
+${
+r.status!=="Completed"
+?
+`
+<button
+class="secondary"
+style="margin-left:7px"
+onclick="completeCase('${r.id}')">
+
+${tr("complete")}
+
+</button>
+`
+:
+`
+<span class="badge completed">
+Completed
+</span>
+`
+}
+
+</div>
+
+`;
+
+}
+
+/* =====================================================
+ASSIGN CASE
+===================================================== */
+
+function assignCase(id){
+
+const doctorId=
+document.getElementById("assignDoctor")
+.value;
+
+if(!doctorId){
+
+alert(
+"Please select a registered doctor."
+);
+
+return;
+
+}
+
+const doc=
+doctors().find(
+d=>d.id===doctorId
+);
+
+const data=records();
+
+const r=
+data.find(x=>x.id===id);
+
+if(!doc||!r)return;
+
+r.assignedDoctor={
+
+id:doc.id,
+name:doc.name,
+speciality:doc.speciality
+
+};
+
+r.assignedAt=
+new Date().toLocaleString();
+
+r.timeline.push({
+
+event:
+"Case assigned to Dr. "+doc.name,
+
+date:new Date().toLocaleString()
+
+});
+
+saveRecords(data);
+
+alert(
+"Case assigned to Dr. "+doc.name
+);
+
+render();
+
+}
+
+/* =====================================================
+DOCTOR REVIEW
+===================================================== */
+
+function saveDoctorReview(id){
+
+const review=
+document.getElementById("doctorReview")
+.value.trim();
+
+const data=records();
+
+const r=
+data.find(x=>x.id===id);
+
+if(!r)return;
+
+r.doctorAdvice=review;
+
+r.reviewedAt=
+new Date().toISOString();
+
+r.timeline.push({
+
+event:
+"Doctor reviewed the patient case",
+
+date:new Date().toLocaleString()
+
+});
+
+saveRecords(data);
+
+alert(
+"Doctor review saved."
+);
+
+render();
+
+}
+
+/* =====================================================
+COMPLETE CASE
+===================================================== */
+
+function completeCase(id){
+
+const data=records();
+
+const r=
+data.find(x=>x.id===id);
+
+if(!r)return;
+
+r.status="Completed";
+
+r.completedAt=
+new Date().toISOString();
+
+r.timeline.push({
+
+event:
+"Case marked as completed",
+
+date:new Date().toLocaleString()
+
+});
+
+saveRecords(data);
+
+alert(
+"Case marked as completed."
+);
+
+render();
+
+}
+
+/* =====================================================
+DOCTOR BACK
+===================================================== */
+
+function closeCase(){
+
+selectedCase=null;
+
+render();
+
+}
+
+function doctorDashboardBack(){
+
+page="doctorChoice";
+
+selectedCase=null;
+
+render();
+
+}
+
+function doctorLogout(){
+
+loggedDoctor=null;
+selectedCase=null;
+doctorFilter="all";
+page="home";
+
+render();
+
+}
+
+/* =====================================================
+PATIENT RECORDS PAGE
+===================================================== */
+
+function showRecords(){
+
+page="records";
+
+selectedCase=null;
+
+render();
+
+}
+
+function renderRecords(){
+
+const data=records();
+
+document.getElementById("app").innerHTML=`
+
+<section class="page">
+
+<div class="container">
+
+<div class="form-card">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+">
+
+<div>
+
+<h2>
+${tr("records")}
+</h2>
+
+<p style="color:#718096">
+All locally stored patient cases.
+</p>
+
+</div>
+
+<button class="secondary"
+onclick="goHome()">
+
+${tr("back")}
+
+</button>
+
+</div>
+
+<hr>
+
+${
+data.length
+?
+data.slice().reverse().map(r=>`
+
+<div
+class="patient"
+onclick="viewRecord('${r.id}')">
+
+<strong>
+${esc(r.patient.name)}
+</strong>
+
+<div style="font-size:12px;color:#718096">
+${problemName(r.problem)}
+</div>
+
+<span class="badge ${badgeClass(r.classification)}">
+${r.classification}
+</span>
+
+<span class="badge ${badgeClass(r.status)}">
+${r.status}
+</span>
+
+</div>
+
+`).join("")
+:
+`
+<div class="alert info">
+No records available.
+</div>
+`
+}
+
+</div>
+
+</div>
+
+</section>
+`;
+
+}
+
+function viewRecord(id){
+
+selectedCase=id;
+
+page="recordsView";
+
+render();
+
+}
+
+function renderRecordsView(){
+
+const data=records();
+
+const r=
+data.find(x=>x.id===selectedCase);
+
+if(!r){
+
+page="records";
+
+render();
+
+return;
+
+}
+
+document.getElementById("app").innerHTML=`
+
+<section class="page">
+
+<div class="container">
+
+<div class="form-card">
+
+<button class="secondary"
+onclick="showRecords()">
+
+← Back to Records
+
+</button>
+
+<br><br>
+
+${caseDetailsForRecords(r)}
+
+</div>
+
+</div>
+
+</section>
+`;
+
+}
+
+function caseDetailsForRecords(r){
+
+const list=
+QUESTIONS[r.problem]||
+QUESTIONS.general;
+
+return `
+
+<h2>
+Patient Case
+</h2>
+
+<br>
+
+<div class="alert info">
+
+${esc(r.classification)}
+
+</div>
+
+${detail("Case ID",r.id)}
+
+${detail("Name",r.patient.name)}
+
+${detail("Age",r.patient.age)}
+
+${detail("Gender",r.patient.gender)}
+
+${detail(
+"Mobile",
+r.patient.country+" "+r.patient.mobile
+)}
+
+${detail("Problem",problemName(r.problem))}
+
+${detail(
+"Specialist",
+specialistName(r.specialist)
+)}
+
+${detail("Status",r.status)}
+
+${
+r.assignedDoctor
+?
+detail(
+"Handled By",
+"Dr. "+r.assignedDoctor.name+
+" — "+specialistName(r.assignedDoctor.speciality)
+)
+:
+""
+}
+
+<hr>
+
+<h3>
+Patient Answers
+</h3>
+
+<br>
+
+${list.map((q,i)=>`
+
+<div class="detail">
+
+<b>${esc(q)}</b>
+
+<span>
+${esc(r.answers[i]||"Not answered")}
+</span>
+
+</div>
+
+`).join("")}
+
+<hr>
+
+<h3>
+Files
+</h3>
+
+<br>
+
+${
+r.files.length
+?
+r.files.map(f=>`
+
+<div class="file">
+📄 ${esc(f.name)}
+</div>
+
+`).join("")
+:
+"<p>No files.</p>"
+}
+
+<hr>
+
+<h3>
+${tr("timeline")}
+</h3>
+
+<br>
+
+<div class="timeline">
+
+${r.timeline.map(x=>`
+
+<div class="timeline-item">
+
+<strong>
+${esc(x.event)}
+</strong>
+
+<small>
+${esc(x.date)}
+</small>
+
+</div>
+
+`).join("")}
+
+</div>
+
+${
+r.doctorAdvice
+?
+`
+<hr>
+
+<h3>
+Doctor Review
+</h3>
+
+<br>
+
+<p>
+${esc(r.doctorAdvice)}
+</p>
+`
+:
+""
+}
+
+`;
+
+}
+
+/* =====================================================
+HELPERS
+===================================================== */
+
+function problemName(key){
+
+const map={
+
+stomach:"Stomach / Abdominal Pain",
+headache:"Headache / Migraine",
+fever:"Fever",
+cough:"Cough / Breathing Problem",
+chest:"Chest Discomfort",
+skin:"Skin Problem",
+eye:"Eye Problem",
+ear:"Ear / Nose / Throat",
+bone:"Bone / Joint Pain",
+dental:"Dental Problem",
+urinary:"Urinary Problem",
+mental:"Stress / Sleep / Emotional Concern",
+general:"General Health Concern"
+
+};
+
+return map[key]||key;
+
+}
+
+function specialistName(key){
+
+const s=
+SPECIALITIES.find(
+x=>x[0]===key
+);
+
+return s?
+s[1]+" "+s[2]:
+key;
+
+}
+
+function badgeClass(value){
+
+if(value==="Emergency")
+return "emergency";
+
+if(value==="Old Case")
+return "old";
+
+if(value==="New Case")
+return "new";
+
+if(value==="Pending")
+return "pending";
+
+if(value==="Completed")
+return "completed";
+
+return "";
+
+}
+
+/* =====================================================
+MAIN RENDER
+===================================================== */
+
+function render(){
+
+document.getElementById("language").value=
+currentLang;
+
+if(page==="home")
+renderHome();
+
+else if(page==="patient")
+renderPatient();
+
+else if(page==="questions")
+renderQuestions();
+
+else if(page==="overview")
+renderOverview();
+
+else if(page==="doctorChoice")
+renderDoctorChoice();
+
+else if(page==="doctorRegister")
+renderDoctorRegister();
+
+else if(page==="doctorLogin")
+renderDoctorLogin();
+
+else if(page==="doctorDashboard")
+renderDoctorDashboard();
+
+else if(page==="records")
+renderRecords();
+
+else if(page==="recordsView")
+renderRecordsView();
+
+}
+
+/* START */
+
+render();
+
+</script>
+
+</body>
+</html>
+
